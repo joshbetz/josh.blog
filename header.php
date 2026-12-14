@@ -11,7 +11,7 @@
 	<meta name="description" content="<?php echo esc_attr( get_the_excerpt() ); ?>">
 	<?php endif; ?>
 
-	<?php // preload the fallback font ?>
+	<?php // Preload the regular body font. ?>
 	<link rel="preload" href="<?php echo get_stylesheet_directory_uri(); ?>/fonts/montserrat-v18-latin-regular.woff2" crossorigin="anonymous" as="font" type="font/woff2">
 	<style id="critical-css">
 		@font-face {
@@ -45,6 +45,14 @@
 			font-display: optional;
 			src: local(''),
 				url('<?php echo get_stylesheet_directory_uri(); ?>/fonts/montserrat-v18-latin-600italic.woff2') format('woff2');
+		}
+
+		@font-face {
+			font-family: 'social-logos';
+			font-style: normal;
+			font-weight: 400;
+			font-display: swap;
+			src: url('<?php echo esc_url( get_theme_file_uri( '/fonts/icon-font/social-logos.woff2' ) ); ?>') format('woff2');
 		}
 
 		<?php require get_template_directory() . '/critical.css.php'; ?>
