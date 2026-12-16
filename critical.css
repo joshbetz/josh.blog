@@ -1,0 +1,185 @@
+/* Keep this file limited to the structure needed before style.css loads. */
+* { box-sizing: border-box; }
+
+html {
+	font-size: 62.5%;
+	min-height: 100%;
+}
+
+body {
+	font-family: 'Montserrat', sans-serif;
+	line-height: 1.6;
+	font-size: clamp(1.6rem, 2.5vw, 2rem);
+	margin: 0;
+	padding: 0;
+}
+
+.wrapper {
+	overflow: hidden;
+}
+
+.content {
+	max-width: 60ch;
+	margin: 0 auto;
+	padding: 2rem;
+}
+
+@media only screen and (max-width: 750px) {
+	.content {
+		padding: 1rem 2rem;
+	}
+}
+
+#header {
+	border-bottom: 1px solid transparent;
+	padding: min(1vw, 1rem) 0;
+}
+
+.avatar {
+	line-height: 4rem;
+	margin-right: 2rem;
+	float: left;
+}
+
+#header .avatar {
+	width: 66px;
+	height: 66px;
+	border: 3px solid transparent;
+}
+
+.page-title {
+	font-size: 3rem;
+	line-height: 1.1;
+	margin: 0;
+	padding-top: 6px;
+}
+
+#header .page-description,
+#header .site-header-menu {
+	font-size: 1.4rem;
+	margin: 0;
+}
+
+#header header {
+	margin-bottom: 2rem;
+}
+
+.main-menu,
+.main-menu ul {
+	margin: 1rem 0;
+	padding: 0;
+	display: flex;
+	flex-grow: 1;
+	flex-wrap: wrap;
+}
+
+.main-menu li {
+	list-style: none;
+}
+
+.main-navigation .menu-item:not(:last-child):after {
+	content: '\b7';
+	padding: 1rem;
+}
+
+.social-navigation ul {
+	list-style: none;
+	margin: 0 0 -0.4375em;
+	display: flex;
+	flex-grow: 1;
+	flex-wrap: wrap;
+	padding: 0;
+}
+
+.social-navigation li {
+	margin: 0 0.4375em 0.4375em 0;
+}
+
+.social-navigation a {
+	display: block;
+	position: relative;
+	margin: 3px;
+}
+
+/* Reserve space for the icon until its glyph and font load. */
+:where(#header) .social-navigation a:before {
+	content: "";
+	display: inline-block;
+	width: 28px;
+	height: 24px;
+	vertical-align: top;
+}
+
+.screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute !important;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+.entry-header {
+	margin-top: 2rem;
+}
+
+.post-content {
+	margin: 2rem 0;
+}
+
+h1, h2, h3,
+h4, h5, h6 {
+	margin: 1em 0 0.25em 0;
+	line-height: 1.4;
+	font-weight: 600;
+	word-wrap: break-word;
+}
+
+h1 { font-size: 200%; }
+.archive-title { font-size: 100%; text-transform: uppercase; }
+h2, .post-content h1, h1.entry-title { font-size: 1.5em; }
+h3, .post-content h2, h2.entry-title { font-size: 1.3em; }
+h4, .post-content h3, h3.entry-title { font-size: 1.15em; }
+h5, .post-content h4, h4.entry-title { font-size: 1em; }
+h6, .post-content h5, h5.entry-title { font-size: .9em; }
+.post-content h6, h6.entry-title { font-size: .75em; }
+
+h1.entry-title {
+	margin-bottom: 0.1em;
+}
+
+h1.entry-title a {
+	display: inline-block;
+}
+
+img {
+	max-width: 100%;
+	max-height: 1200px;
+}
+
+img.featured-image {
+	height: auto;
+	width: 130%;
+	max-width: 130%;
+	margin: 2em -15%;
+}
+
+img.featured-image:first-child {
+	margin-top: 0;
+}
+
+img.featured-image:last-child {
+	margin-bottom: 0;
+}
+
+@media only screen and (max-width: 800px) {
+	img.featured-image {
+		width: calc(100% + 4rem);
+		max-width: calc(100% + 4rem);
+		margin: 2rem -2rem;
+	}
+}

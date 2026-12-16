@@ -24,38 +24,14 @@
 		}
 		@font-face {
 			font-family: 'Montserrat';
-			font-style: italic;
-			font-weight: 400;
-			font-display: optional;
-			src: local(''),
-				url('<?php echo get_stylesheet_directory_uri(); ?>/fonts/montserrat-v18-latin-italic.woff2') format('woff2');
-		}
-		@font-face {
-			font-family: 'Montserrat';
 			font-style: normal;
 			font-weight: 600;
 			font-display: optional;
 			src: local(''),
 				url('<?php echo get_stylesheet_directory_uri(); ?>/fonts/montserrat-v18-latin-600.woff2') format('woff2');
 		}
-		@font-face {
-			font-family: 'Montserrat';
-			font-style: italic;
-			font-weight: 600;
-			font-display: optional;
-			src: local(''),
-				url('<?php echo get_stylesheet_directory_uri(); ?>/fonts/montserrat-v18-latin-600italic.woff2') format('woff2');
-		}
 
-		@font-face {
-			font-family: 'social-logos';
-			font-style: normal;
-			font-weight: 400;
-			font-display: swap;
-			src: url('<?php echo esc_url( get_theme_file_uri( '/fonts/icon-font/social-logos.woff2' ) ); ?>') format('woff2');
-		}
-
-		<?php require get_template_directory() . '/critical.css.php'; ?>
+		<?php readfile( get_template_directory() . '/critical.css' ); ?>
 	</style>
 
 	<?php wp_head(); ?>
