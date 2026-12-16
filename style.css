@@ -3,7 +3,7 @@ Theme Name: josh.blog
 Theme URI: https://josh.blog/
 Author: Josh Betz
 Author URI: https://josh.blog/
-Version: 4.8.12
+Version: 4.8.13
 License: GNU General Public License v2 or later
 */
 
@@ -32,13 +32,6 @@ License: GNU General Public License v2 or later
 	}
 }
 
-* { box-sizing: border-box; }
-
-html {
-	font-size: 62.5%;
-	min-height: 100%;
-}
-
 ::selection {
 	background: #ffe496;
 }
@@ -47,13 +40,8 @@ html {
  * Layout
  */
 body {
-	font-family: 'Montserrat', sans-serif;
-	line-height: 1.6;
 	background: var(--body-background-color);
 	color: var(--base-font-color);
-	font-size: clamp(1.6rem, 2.5vw, 2rem);
-	margin: 0;
-	padding: 0;
 
 	/* https://www.joshwcomeau.com/css/custom-css-reset/#four-font-smoothing-5 */
 	-webkit-font-smoothing: antialiased;
@@ -69,16 +57,6 @@ body * {
     box-shadow 150ms ease-out;
 }
 
-.wrapper {
-	overflow: hidden;
-}
-
-.content {
-	max-width: 60ch;
-	margin: 0 auto;
-	padding: 2rem;
-}
-
 html,
 #header {
 	background: linear-gradient(
@@ -91,8 +69,7 @@ html,
 }
 
 #header {
-	border-bottom: 1px solid color-mix(in srgb, var(--background-accent-color) 60%, white);
-	padding: min(1vw, 1rem) 0;
+	border-bottom-color: color-mix(in srgb, var(--background-accent-color) 60%, white);
 }
 
 #colophon {
@@ -154,8 +131,7 @@ html,
 	}
 
 	#header {
-		border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-		padding: min(1vw, 1rem) 0;
+		border-bottom-color: rgba(255, 255, 255, 0.12);
 	}
 
 	#header .avatar {
@@ -172,23 +148,6 @@ html,
 #colophon .main-navigation,
 #colophon .site-info {
 	font-size: 1.6rem;
-}
-
-.page-title {
-	font-size: 3rem;
-	line-height: 1.1;
-	margin: 0;
-	padding-top: 6px;
-}
-
-#header .page-description,
-#header .site-header-menu {
-	font-size: 1.4rem;
-	margin: 0;
-}
-
-#header header {
-	margin-bottom: 2rem;
 }
 
 .footer-menus {
@@ -215,19 +174,9 @@ html,
 	color: var(--base-font-color);
 }
 
-@media only screen and (max-width: 750px) {
-	.content {
-		padding: 1rem 2rem;
-	}
-}
-
 /*
  * Post
  */
-.entry-header {
-	margin-top: 2rem;
-}
-
 .entry-meta,
 .entry-footer {
 	font-size: 0.8em;
@@ -279,10 +228,6 @@ article.post:not(:last-child)::after {
 	-webkit-line-clamp: 2; /* number of lines to show */
 
 	-webkit-box-orient: vertical;
-}
-
-.post-content {
-	margin: 2rem 0;
 }
 
 .author-bio {
@@ -386,30 +331,8 @@ h1 a {
 	text-decoration: none;
 }
 
-h1, h2, h3,
-h4, h5, h6 {
-	margin: 1em 0 0.25em 0;
-	line-height: 1.4;
-	font-weight: 600;
-	word-wrap: break-word;
-}
-
-h1 { font-size: 200%; }
-.archive-title { font-size: 100%; text-transform: uppercase; }
-h2, .post-content h1, h1.entry-title { font-size: 1.5em; }
-h3, .post-content h2, h2.entry-title { font-size: 1.3em; }
-h4, .post-content h3, h3.entry-title { font-size: 1.15em; }
-h5, .post-content h4, h4.entry-title { font-size: 1em; }
-h6, .post-content h5, h5.entry-title { font-size: .9em; }
-.post-content h6, h6.entry-title { font-size: .75em; }
-
-h1.entry-title {
-	margin-bottom: 0.1em;
-}
-
 h1.entry-title a {
 	color: var(--base-font-color);
-	display: inline-block;
 }
 
 h1.entry-title a:hover,
@@ -513,11 +436,6 @@ figure {
 	margin: 0 auto;
 }
 
-img {
-	max-width: 100%;
-	max-height: 1200px;
-}
-
 .wp-block-image {
 	margin: 0;
 }
@@ -532,11 +450,6 @@ img {
 	color: var(--base-font-color);
 }
 
-img.featured-image {
-	height: auto;
-}
-
-img.featured-image,
 figure.alignwide {
 	width: 130%;
 	max-width: 130%;
@@ -549,13 +462,11 @@ figure.alignfull {
 	margin: 3em -50%;
 }
 
-img.featured-image:first-child,
 figure.alignwide:first-child,
 figure.alignfull:first-child {
 	margin-top: 0;
 }
 
-img.featured-image:last-child,
 figure.alignwide:last-child,
 figure.alignfull:last-child {
 	margin-bottom: 0;
@@ -571,7 +482,6 @@ figure.alignfull:last-child {
 }
 
 @media only screen and (max-width: 800px) {
-	img.featured-image,
 	figure.alignwide {
 		width: calc(100% + 4rem);
 		max-width: calc(100% + 4rem);
@@ -676,26 +586,8 @@ figure.alignfull:last-child {
 /*
  * Main navigation
  */
-.main-menu,
-.main-menu ul {
-	margin: 1rem 0;
-	padding: 0;
-	display: flex;
-	flex-grow: 1;
-	flex-wrap: wrap;
-}
-
-.main-menu li {
-	list-style: none;
-}
-
 .main-menu a {
 	text-decoration: none;
-}
-
-.main-navigation .menu-item:not(:last-child):after {
-	content: '\b7';
-	padding: 1rem;
 }
 
 /*
@@ -716,29 +608,15 @@ figure.alignfull:last-child {
 	--color-x: #000;
 }
 
-.social-navigation ul {
-	list-style: none;
-	margin: 0 0 -0.4375em;
-	display: flex;
-	flex-grow: 1;
-	flex-wrap: wrap;
-	padding: 0;
-}
-
-.social-navigation li {
-	margin: 0 0.4375em 0.4375em 0;
-}
-
 .social-navigation a {
 	color: var(--base-font-color);
-	display: block;
-	position: relative;
 	text-decoration: none;
-	margin: 3px;
 }
 
 .social-navigation a:before {
 	content: "\f415";
+	width: auto;
+	height: auto;
 	text-align: center;
 	padding: 2px;
 	border-radius: 3px;
@@ -939,20 +817,15 @@ figure.alignfull:last-child {
 }
 
 .avatar {
-	line-height: 4rem;
 	border-radius: 50%;
-	margin-right: 2rem;
 	position: relative;
-	float: left;
 
 	width: 60px;
 	height: 60px;
 }
 
 #header .avatar {
-	width: 66px;
-	height: 66px;
-	border: solid 3px var(--background-accent-color);
+	border-color: var(--background-accent-color);
 }
 
 .comment-author .avatar {
@@ -1350,19 +1223,6 @@ input[type="search"].search-field {
 /*
  * Accessibility
  */
-.screen-reader-text {
-	border: 0;
-	clip: rect(1px, 1px, 1px, 1px);
-	clip-path: inset(50%);
-	height: 1px;
-	margin: -1px;
-	overflow: hidden;
-	padding: 0;
-	position: absolute !important;
-	width: 1px;
-	word-wrap: normal !important;
-}
-
 .screen-reader-text:focus {
 	background-color: #f1f1f1;
 	border-radius: 3px;

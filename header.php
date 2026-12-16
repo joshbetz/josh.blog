@@ -55,7 +55,7 @@
 			src: url('<?php echo esc_url( get_theme_file_uri( '/fonts/icon-font/social-logos.woff2' ) ); ?>') format('woff2');
 		}
 
-		<?php require get_template_directory() . '/critical.css.php'; ?>
+		<?php readfile( get_template_directory() . '/critical.css' ); ?>
 	</style>
 
 	<?php wp_head(); ?>
