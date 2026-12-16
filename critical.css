@@ -101,7 +101,7 @@ body {
 	margin: 3px;
 }
 
-/* Reserve space for the icon until its glyph and font load. */
+/* Reserve space for the icon until the deferred stylesheet loads. */
 :where(#header) .social-navigation a:before {
 	content: "";
 	display: inline-block;
