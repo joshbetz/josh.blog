@@ -3,7 +3,7 @@ Theme Name: josh.blog
 Theme URI: https://josh.blog/
 Author: Josh Betz
 Author URI: https://josh.blog/
-Version: 4.8.11
+Version: 4.8.12
 License: GNU General Public License v2 or later
 */
 
@@ -530,6 +530,10 @@ img {
 .post-content .wp-block-image figcaption {
 	font-weight: bold;
 	color: var(--base-font-color);
+}
+
+img.featured-image {
+	height: auto;
 }
 
 img.featured-image,
