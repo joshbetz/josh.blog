@@ -1,5 +1,26 @@
-/* Keep this file limited to the structure needed before style.css loads. */
+/* Keep this file limited to the styles needed before style.css loads. */
 * { box-sizing: border-box; }
+
+/* Match the first-paint colors to the palette in style.css. */
+:root {
+	--body-background-color: #fff;
+	--base-font-color: #222;
+	--background-color: #e3f2f9;
+	--primary-accent-color: #CA4246;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--body-background-color: #07101b;
+		--base-font-color: #e6e6e6;
+		--background-color: #144962;
+	}
+}
+
+html,
+#header {
+	background-color: var(--background-color);
+}
 
 html {
 	font-size: 62.5%;
@@ -7,11 +28,22 @@ html {
 }
 
 body {
+	background-color: var(--body-background-color);
+	color: var(--base-font-color);
 	font-family: 'Montserrat', sans-serif;
 	line-height: 1.6;
 	font-size: clamp(1.6rem, 2.5vw, 2rem);
 	margin: 0;
 	padding: 0;
+}
+
+a {
+	color: var(--primary-accent-color);
+}
+
+#header a,
+h1.entry-title a {
+	color: var(--base-font-color);
 }
 
 .wrapper {

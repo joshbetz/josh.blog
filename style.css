@@ -3,7 +3,7 @@ Theme Name: josh.blog
 Theme URI: https://josh.blog/
 Author: Josh Betz
 Author URI: https://josh.blog/
-Version: 4.8.13
+Version: 4.8.14
 License: GNU General Public License v2 or later
 */
 
@@ -52,7 +52,6 @@ body,
 body * {
   transition:
     background-color 150ms ease-out,
-    color 150ms ease-out,
     border-color 150ms ease-out,
     box-shadow 150ms ease-out;
 }
